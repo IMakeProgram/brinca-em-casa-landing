@@ -105,6 +105,11 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
   .quiz-result p{font-weight:600;color:#475569;margin-bottom:18px}
   .quiz-result .cta{margin-top:6px}
   .quiz-restart{background:none;border:none;color:var(--suave);font-weight:700;cursor:pointer;margin-top:14px;text-decoration:underline;font-family:'Nunito',sans-serif}
+  .ancora{text-align:center;color:var(--suave);font-weight:800;font-size:1.05rem}
+  .ancora s{color:#B91C1C}
+  .ancora .off{background:var(--coral);color:#fff;border-radius:999px;padding:2px 12px;font-size:.85rem;margin-left:8px}
+  .pagamentos{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .pagamentos span{background:var(--creme);border:2px solid #FDEBD3;border-radius:999px;padding:8px 18px;font-weight:800;color:var(--teal-escuro);font-size:.95rem}
   footer{background:var(--teal-escuro);color:#E6FFFA;text-align:center;padding:40px 20px 110px}
   footer a{color:#FBD38D;font-weight:700}
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;background:rgba(255,246,233,.96);backdrop-filter:blur(6px);
@@ -123,7 +128,7 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
     <p class="badge">🏠 Para crianças de 2 a 10 anos</p>
     <h1>150 brincadeiras <span class="hl">sem tela</span>, prontas para começar em minutos</h1>
     <p class="sub">Guia prático para mães, pais e avós de crianças de 2 a 10 anos que querem trocar tempo de tela por tempo de brincadeira, sem gastar com brinquedo novo.</p>
-    <a class="cta" href="https://pay.kiwify.com.br/h0zczsI">Quero o Brinca em Casa por R$ 19,90</a>
+    <a class="cta" href="#oferta">Quero o Brinca em Casa por R$ 19,90</a>
     <p class="selo">Acesso imediato • Pagamento único</p>
     <div class="selo-garantia"><div class="circulo"><b>7</b><span>DIAS</span></div><p>Garantia de 7 dias<small>Não gostou? Peça o reembolso nesse prazo.</small></p></div>
     <div class="quiz" id="quiz">
@@ -200,8 +205,9 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
 
 <section class="destaque">
   <div class="wrap">
-    <h2>Garanta o seu acesso</h2>
+    <h2 id="oferta">Garanta o seu acesso</h2>
     <div class="preco-box">
+      <p class="ancora">Pacote completo: <s>R$ 49,90</s><span class="off">60% OFF</span></p>
       <div class="preco">R$ 19,90 <small>pagamento único</small></div>
       <ul>
         <li>15 PDFs com 150 brincadeiras</li>
@@ -209,8 +215,11 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
         <li>Bônus: Planner Semanal Sem Tela</li>
         <li>Bônus: 30 Cartões de Desafio em Família</li>
         <li>Acesso imediato após a confirmação do pagamento</li>
+        <li>Garantia de 7 dias para pedir reembolso</li>
+        <li>Leia no celular, tablet ou computador</li>
       </ul>
       <a class="cta" href="https://pay.kiwify.com.br/h0zczsI">Quero o Brinca em Casa por R$ 19,90</a>
+      <div class="pagamentos"><span>⚡ Pix — aprovação imediata</span><span>💳 Cartão de crédito</span><span>🔒 Pagamento seguro</span></div>
     </div>
     <div class="garantia">
       <h3>🛡️ Garantia de 7 dias</h3>
@@ -234,7 +243,7 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
   <div class="wrap">
     <h2>Pronto para trocar tela por brincadeira?</h2>
     <p class="sub">150 ideias prontas esperando na sua área de membros.</p>
-    <a class="cta" href="https://pay.kiwify.com.br/h0zczsI">Quero o Brinca em Casa por R$ 19,90</a>
+    <a class="cta" href="#oferta">Quero o Brinca em Casa por R$ 19,90</a>
     <p class="selo">Acesso imediato • Pagamento único</p>
   </div>
 </section>
@@ -243,10 +252,10 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
   <p><strong>Brinca em Casa — 150 Brincadeiras Sem Tela</strong></p>
   <p>Suporte: <a href="mailto:novacisuporte@gmail.com">novacisuporte@gmail.com</a> • Instagram: <a href="https://www.instagram.com/novaciapp/">@novaciapp</a></p>
 </footer>
-<div class="sticky-cta"><a class="cta" href="https://pay.kiwify.com.br/h0zczsI">Quero o Brinca em Casa por R$ 19,90</a></div>
+<div class="sticky-cta"><a class="cta" href="#oferta">Quero o Brinca em Casa por R$ 19,90</a></div>
 
 <script>
-  document.querySelectorAll('a.cta').forEach(function(el){
+  document.querySelectorAll('a.cta[href*="pay.kiwify"]').forEach(function(el){
     el.addEventListener('click', function(){
       if (window.fbq) fbq('track', 'InitiateCheckout', {content_name: 'Brinca em Casa — 150 Brincadeiras Sem Tela', value: 19.90, currency: 'BRL'});
     });
@@ -286,10 +295,9 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
       body.innerHTML='<div class="quiz-result"><p class="quiz-q">✅ Sim, encaixa para vocês!</p>'+
         '<p>Para a criança '+r[0].idade+', o Brinca em Casa ajuda a '+r[1].dor+'. '+
         'Comece pelo <strong>'+r[2].modulo+'</strong> ('+r[2].desc+') — e ainda tem os outros 2 módulos e 2 bônus, tudo por R$ 19,90, com garantia de 7 dias.</p>'+
-        '<a class="cta" href="https://pay.kiwify.com.br/h0zczsI">Quero o Brinca em Casa por R$ 19,90</a>'+
+        '<a class="cta" href="#oferta">Quero o Brinca em Casa por R$ 19,90</a>'+
         '<button type="button" class="quiz-restart" id="quiz-restart">Refazer o quiz</button></div>';
       var cta=body.querySelector('.cta');
-      cta.addEventListener('click',function(){if(window.fbq)fbq('track','InitiateCheckout',{content_name:'Brinca em Casa — 150 Brincadeiras Sem Tela',value:19.90,currency:'BRL'});});
       document.getElementById('quiz-restart').addEventListener('click',function(){passo=0;respostas=[];render();});
     }
   }
