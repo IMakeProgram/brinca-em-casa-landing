@@ -137,7 +137,7 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
     <div class="selo-garantia"><div class="circulo"><b>7</b><span>DIAS</span></div><p>Garantia de 7 dias<small>Não gostou? Peça o reembolso nesse prazo.</small></p></div>
     <div class="quiz" id="quiz">
       <h3>🎯 O Brinca em Casa é para a sua família?</h3>
-      <p class="quiz-sub">Responda 3 perguntinhas rápidas e descubra.</p>
+      <p class="quiz-sub">Responda 9 perguntinhas rápidas e descubra.</p>
       <div class="quiz-progress"><i id="quiz-bar"></i></div>
       <div id="quiz-body"></div>
     </div>
@@ -288,6 +288,30 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
       {t:'📱 Tela demais em casa',dor:'reduzir o tempo de tela'},
       {t:'😅 Faltam ideias na hora de brincar',dor:'nunca mais ficar sem ideia na hora do “tô entediado”'},
       {t:'🧸 Brinquedos caros que enjoam rápido',dor:'brincar muito sem gastar com brinquedo novo'}]},
+    {q:'Quanto tempo de tela a criança tem por dia?',opts:[
+      {t:'🟢 Menos de 1 hora',dor2:'manter a tela sob controle sem esforço'},
+      {t:'🟡 De 1 a 3 horas',dor2:'diminuir esse tempo de tela aos poucos'},
+      {t:'🔴 Mais de 3 horas',dor2:'reduzir de verdade esse tempo de tela'}]},
+    {q:'Como a criança reage quando você tira o celular ou desliga a TV?',opts:[
+      {t:'😌 Aceita numa boa',dor2:'trocar a tela por brincadeira sem drama'},
+      {t:'😤 Reclama e insiste um pouco',dor2:'acabar com a insistência na hora de desligar'},
+      {t:'😭 Chora, faz birra ou fica irritada',dor2:'evitar a birra quando a tela desliga'}]},
+    {q:'A tela já atrapalha o sono da criança?',opts:[
+      {t:'🌙 Não, dorme bem',dor2:'proteger o soninho dela'},
+      {t:'🥱 Às vezes demora para dormir',dor2:'ajudar a criança a desacelerar antes de dormir'},
+      {t:'😵 Sim, fica agitada à noite',dor2:'trocar a agitação da tela por brincadeira calma no fim do dia'}]},
+    {q:'Na hora de comer, precisa de tela para a criança ficar quieta?',opts:[
+      {t:'🍽️ Não precisa',dor2:'manter as refeições sem tela'},
+      {t:'📱 Às vezes coloco um desenho',dor2:'tirar o desenho da hora da refeição'},
+      {t:'😩 Quase sempre, senão não come',dor2:'voltar a comer em família, sem tela na mesa'}]},
+    {q:'A criança consegue brincar sozinha, sem tela?',opts:[
+      {t:'🧸 Sim, inventa brincadeiras',dor2:'dar ainda mais ideias para ela brincar sozinha'},
+      {t:'⏱️ Só por poucos minutos',dor2:'fazer a brincadeira durar mais que poucos minutos'},
+      {t:'😕 Quase não, pede tela logo',dor2:'ensinar a criança a brincar sem depender da tela'}]},
+    {q:'Como você se sente vendo a criança tanto tempo na tela?',opts:[
+      {t:'😐 Tranquila, está controlado',dor2:'continuar com a situação sob controle'},
+      {t:'😟 Um pouco culpada',dor2:'trocar a culpa por tempo de brincadeira junto'},
+      {t:'💔 Preocupada, quero mudar isso',dor2:'mudar essa rotina de tela de uma vez'}]},
     {q:'Quanto tempo você quer dedicar por vez?',opts:[
       {t:'⚡ Só 5 minutinhos',modulo:'Módulo 1 — Comece em 5 minutos',desc:'brincadeiras rápidas, sem preparo'},
       {t:'🎨 15 a 30 minutos criando junto',modulo:'Módulo 2 — Oficina Criativa',desc:'construir, pintar e fazer de conta com as mãos'},
@@ -306,10 +330,10 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
       });
     }else{
       bar.style.width='100%';
-      var r=respostas;
+      var r=respostas; var ult=r[r.length-1];
       body.innerHTML='<div class="quiz-result"><p class="quiz-q">✅ Sim, encaixa para vocês!</p>'+
         '<p>Para a criança '+r[0].idade+', o Brinca em Casa ajuda a '+r[1].dor+'. '+
-        'Comece pelo <strong>'+r[2].modulo+'</strong> ('+r[2].desc+') — e ainda tem os outros 2 módulos e 2 bônus, tudo por R$ 19,90, com garantia de 7 dias.</p>'+
+        'E pelo que você contou, dá para '+r[7].dor2+'. Comece pelo <strong>'+ult.modulo+'</strong> ('+ult.desc+') — e ainda tem os outros 2 módulos e 2 bônus, tudo por R$ 19,90, com garantia de 7 dias.</p>'+
         '<a class="cta" href="#oferta">Quero o Brinca em Casa por R$ 19,90</a>'+
         '<button type="button" class="quiz-restart" id="quiz-restart">Refazer o quiz</button></div>';
       var cta=body.querySelector('.cta');
