@@ -93,6 +93,18 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
   .selo-garantia .circulo span{font-size:.62rem;font-weight:800;letter-spacing:1px}
   .selo-garantia p{font-weight:800;color:var(--teal-escuro);line-height:1.35}
   .selo-garantia p small{display:block;font-weight:600;color:var(--suave)}
+  .quiz{max-width:640px;margin:30px auto 0;background:#fff;border:3px solid #FDE68A;border-radius:28px;padding:28px 26px;box-shadow:0 16px 38px rgba(245,158,11,.20);text-align:center}
+  .quiz h3{font-size:1.45rem;color:var(--teal-escuro);margin-bottom:6px}
+  .quiz .quiz-sub{color:var(--suave);font-weight:600;margin-bottom:18px}
+  .quiz-progress{height:10px;background:#FFEDD5;border-radius:999px;overflow:hidden;margin-bottom:20px}
+  .quiz-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--laranja),var(--coral));border-radius:999px;transition:width .35s}
+  .quiz-q{font-family:'Baloo 2',sans-serif;font-size:1.22rem;font-weight:700;color:var(--texto);margin-bottom:16px}
+  .quiz-opts{display:grid;gap:12px}
+  .quiz-opt{font-family:'Nunito',sans-serif;font-size:1.05rem;font-weight:800;color:var(--teal-escuro);background:var(--creme);border:2px solid #FDEBD3;border-radius:16px;padding:15px 18px;cursor:pointer;transition:all .15s;text-align:left}
+  .quiz-opt:hover{border-color:var(--laranja);background:#FFF1DC;transform:translateY(-1px)}
+  .quiz-result p{font-weight:600;color:#475569;margin-bottom:18px}
+  .quiz-result .cta{margin-top:6px}
+  .quiz-restart{background:none;border:none;color:var(--suave);font-weight:700;cursor:pointer;margin-top:14px;text-decoration:underline;font-family:'Nunito',sans-serif}
   footer{background:var(--teal-escuro);color:#E6FFFA;text-align:center;padding:40px 20px 110px}
   footer a{color:#FBD38D;font-weight:700}
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;background:rgba(255,246,233,.96);backdrop-filter:blur(6px);
@@ -114,6 +126,12 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
     <a class="cta" href="https://pay.kiwify.com.br/h0zczsI">Quero o Brinca em Casa por R$ 19,90</a>
     <p class="selo">Acesso imediato • Pagamento único</p>
     <div class="selo-garantia"><div class="circulo"><b>7</b><span>DIAS</span></div><p>Garantia de 7 dias<small>Não gostou? Peça o reembolso nesse prazo.</small></p></div>
+    <div class="quiz" id="quiz">
+      <h3>🎯 O Brinca em Casa é para a sua família?</h3>
+      <p class="quiz-sub">Responda 3 perguntinhas rápidas e descubra.</p>
+      <div class="quiz-progress"><i id="quiz-bar"></i></div>
+      <div id="quiz-body"></div>
+    </div>
     <img class="capa" src="capa.png" alt="Brinca em Casa — 150 Brincadeiras Sem Tela">
   </div>
 </section>
@@ -233,6 +251,50 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
       if (window.fbq) fbq('track', 'InitiateCheckout', {content_name: 'Brinca em Casa — 150 Brincadeiras Sem Tela', value: 19.90, currency: 'BRL'});
     });
   });
+</script>
+<script>
+(function(){
+  var perguntas=[
+    {q:'Quantos anos tem a criança?',opts:[
+      {t:'👶 2 a 4 anos',idade:'de 2 a 4 anos'},
+      {t:'🧒 5 a 7 anos',idade:'de 5 a 7 anos'},
+      {t:'👧 8 a 10 anos',idade:'de 8 a 10 anos'},
+      {t:'👨‍👩‍👧 Mais de uma criança',idade:'das suas crianças'}]},
+    {q:'Qual é a maior dificuldade hoje?',opts:[
+      {t:'📱 Tela demais em casa',dor:'reduzir o tempo de tela'},
+      {t:'😅 Faltam ideias na hora de brincar',dor:'nunca mais ficar sem ideia na hora do “tô entediado”'},
+      {t:'🧸 Brinquedos caros que enjoam rápido',dor:'brincar muito sem gastar com brinquedo novo'}]},
+    {q:'Quanto tempo você quer dedicar por vez?',opts:[
+      {t:'⚡ Só 5 minutinhos',modulo:'Módulo 1 — Comece em 5 minutos',desc:'brincadeiras rápidas, sem preparo'},
+      {t:'🎨 15 a 30 minutos criando junto',modulo:'Módulo 2 — Oficina Criativa',desc:'construir, pintar e fazer de conta com as mãos'},
+      {t:'🏃 Gastar energia e desafiar',modulo:'Módulo 3 — Movimento, Lógica e Desafios',desc:'movimento, lógica e desafios em família'}]}
+  ];
+  var passo=0,respostas=[];
+  var body=document.getElementById('quiz-body'),bar=document.getElementById('quiz-bar');
+  function render(){
+    bar.style.width=(passo/perguntas.length*100)+'%';
+    if(passo<perguntas.length){
+      var p=perguntas[passo],html='<p class="quiz-q">'+p.q+'</p><div class="quiz-opts">';
+      p.opts.forEach(function(o,i){html+='<button type="button" class="quiz-opt" data-i="'+i+'">'+o.t+'</button>'});
+      body.innerHTML=html+'</div>';
+      body.querySelectorAll('.quiz-opt').forEach(function(b){
+        b.addEventListener('click',function(){respostas.push(p.opts[+b.dataset.i]);passo++;render();});
+      });
+    }else{
+      bar.style.width='100%';
+      var r=respostas;
+      body.innerHTML='<div class="quiz-result"><p class="quiz-q">✅ Sim, encaixa para vocês!</p>'+
+        '<p>Para a criança '+r[0].idade+', o Brinca em Casa ajuda a '+r[1].dor+'. '+
+        'Comece pelo <strong>'+r[2].modulo+'</strong> ('+r[2].desc+') — e ainda tem os outros 2 módulos e 2 bônus, tudo por R$ 19,90, com garantia de 7 dias.</p>'+
+        '<a class="cta" href="https://pay.kiwify.com.br/h0zczsI">Quero o Brinca em Casa por R$ 19,90</a>'+
+        '<button type="button" class="quiz-restart" id="quiz-restart">Refazer o quiz</button></div>';
+      var cta=body.querySelector('.cta');
+      cta.addEventListener('click',function(){if(window.fbq)fbq('track','InitiateCheckout',{content_name:'Brinca em Casa — 150 Brincadeiras Sem Tela',value:19.90,currency:'BRL'});});
+      document.getElementById('quiz-restart').addEventListener('click',function(){passo=0;respostas=[];render();});
+    }
+  }
+  render();
+})();
 </script>
 <script async src="https://novaci.app.br/lp.js" data-oferta="ee4f8639-9090-4dfd-9ed3-a0a8c3f37b36"></script>
 </body>
