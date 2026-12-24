@@ -330,7 +330,7 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
       {t:'🎨 15 a 30 minutos criando junto',modulo:'Módulo 2 — Oficina Criativa',desc:'construir, pintar e fazer de conta com as mãos'},
       {t:'🏃 Gastar energia e desafiar',modulo:'Módulo 3 — Movimento, Lógica e Desafios',desc:'movimento, lógica e desafios em família'}]}
   ];
-  var passo=0,respostas=[];
+  var passo=0,respostas=[],quizCompletoDisparado=false,ofertaVistaDisparado=false;
   var body=document.getElementById('quiz-body'),bar=document.getElementById('quiz-bar');
   function render(){
     bar.style.width=(passo/perguntas.length*100)+'%';
@@ -343,6 +343,7 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
       });
     }else{
       bar.style.width='100%';
+      if(window.fbq&&!quizCompletoDisparado){quizCompletoDisparado=true;fbq('trackCustom','QuizComplete',{content_name:'Brinca em Casa — Quiz 9 perguntas'});}
       var r=respostas; var ult=r[r.length-1];
       body.innerHTML='<div class="quiz-result"><p class="quiz-q">✅ Sim, encaixa para vocês!</p>'+
         '<p>Para a criança '+r[0].idade+', o Brinca em Casa ajuda a '+r[1].dor+'. '+
@@ -350,6 +351,7 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
         '<button type="button" class="cta" id="quiz-ver-produto">Ver o Brinca em Casa e os benefícios</button>'+
         '<button type="button" class="quiz-restart" id="quiz-restart">Refazer o quiz</button></div>';
       document.getElementById('quiz-ver-produto').addEventListener('click',function(){
+        if(window.fbq&&!ofertaVistaDisparado){ofertaVistaDisparado=true;fbq('trackCustom','OfferView',{content_name:'Brinca em Casa — Oferta após quiz',value:19.90,currency:'BRL'});}
         document.getElementById('quiz-gate').style.display='none';
         document.body.classList.remove('quiz-locked');
         var alvo=document.getElementById('oferta');
