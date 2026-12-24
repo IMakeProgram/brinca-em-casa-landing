@@ -106,6 +106,13 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
   .quiz-result p{font-weight:600;color:#475569;margin-bottom:18px}
   .quiz-result .cta{margin-top:6px}
   .quiz-restart{background:none;border:none;color:var(--suave);font-weight:700;cursor:pointer;margin-top:14px;text-decoration:underline;font-family:'Nunito',sans-serif}
+
+  body.quiz-locked{overflow:hidden}
+  .quiz-gate{position:fixed;inset:0;z-index:100;background:var(--creme);overflow-y:auto;display:flex;align-items:flex-start;justify-content:center;padding:28px 16px 40px}
+  .quiz-gate .quiz{width:100%;margin:0}
+  .quiz-gate .gate-badge{display:inline-block;background:#fff;border:2px solid #FDEBD3;border-radius:999px;padding:8px 18px;font-weight:800;color:var(--teal-escuro);margin-bottom:16px}
+  .quiz-gate img.gate-capa{width:120px;height:120px;object-fit:cover;border-radius:20px;margin:0 auto 14px;display:block;box-shadow:0 10px 24px rgba(0,0,0,.12)}
+  body.quiz-locked .sticky-cta{display:none}
   .ancora{text-align:center;color:var(--suave);font-weight:800;font-size:1.05rem}
   .ancora s{color:#B91C1C}
   .ancora .off{background:var(--coral);color:#fff;border-radius:999px;padding:2px 12px;font-size:.85rem;margin-left:8px}
@@ -126,8 +133,19 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
   }
 </style>
 </head>
-<body>
+<body class="quiz-locked">
 <div class="bandeirinhas"></div>
+<div class="quiz-gate" id="quiz-gate"><div>
+<p class="gate-badge">🏠 Brinca em Casa — 150 brincadeiras sem tela</p>
+<img class="gate-capa" src="capa.png" alt="Brinca em Casa">
+    <div class="quiz" id="quiz">
+      <h3>🎯 O Brinca em Casa é para a sua família?</h3>
+      <p class="quiz-sub">Responda 9 perguntinhas rápidas e descubra.</p>
+      <div class="quiz-progress"><i id="quiz-bar"></i></div>
+      <div id="quiz-body"></div>
+    </div>
+</div></div>
+
 <section class="hero">
   <div class="wrap">
     <p class="badge">🏠 Para crianças de 2 a 10 anos</p>
@@ -136,12 +154,6 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
     <a class="cta" href="#oferta">Quero o Brinca em Casa por R$ 19,90</a>
     <p class="selo">Acesso imediato • Pagamento único</p>
     <div class="selo-garantia"><div class="circulo"><b>7</b><span>DIAS</span></div><p>Garantia de 7 dias<small>Não gostou? Peça o reembolso nesse prazo.</small></p></div>
-    <div class="quiz" id="quiz">
-      <h3>🎯 O Brinca em Casa é para a sua família?</h3>
-      <p class="quiz-sub">Responda 9 perguntinhas rápidas e descubra.</p>
-      <div class="quiz-progress"><i id="quiz-bar"></i></div>
-      <div id="quiz-body"></div>
-    </div>
     <img class="capa" src="capa.png" alt="Brinca em Casa — 150 Brincadeiras Sem Tela">
   </div>
 </section>
@@ -335,9 +347,14 @@ src="https://www.facebook.com/tr?id=1889671559127270&ev=PageView&noscript=1"
       body.innerHTML='<div class="quiz-result"><p class="quiz-q">✅ Sim, encaixa para vocês!</p>'+
         '<p>Para a criança '+r[0].idade+', o Brinca em Casa ajuda a '+r[1].dor+'. '+
         'E pelo que você contou, dá para '+r[7].dor2+'. Comece pelo <strong>'+ult.modulo+'</strong> ('+ult.desc+') — e ainda tem os outros 2 módulos e 2 bônus, tudo por R$ 19,90, com garantia de 7 dias.</p>'+
-        '<a class="cta" href="#oferta">Quero o Brinca em Casa por R$ 19,90</a>'+
+        '<button type="button" class="cta" id="quiz-ver-produto">Ver o Brinca em Casa e os benefícios</button>'+
         '<button type="button" class="quiz-restart" id="quiz-restart">Refazer o quiz</button></div>';
-      var cta=body.querySelector('.cta');
+      document.getElementById('quiz-ver-produto').addEventListener('click',function(){
+        document.getElementById('quiz-gate').style.display='none';
+        document.body.classList.remove('quiz-locked');
+        var alvo=document.getElementById('oferta');
+        if(alvo){alvo.scrollIntoView({behavior:'smooth'});}else{window.scrollTo({top:0,behavior:'smooth'});}
+      });
       document.getElementById('quiz-restart').addEventListener('click',function(){passo=0;respostas=[];render();});
     }
   }
